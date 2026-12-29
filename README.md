@@ -1,5 +1,9 @@
 # DeepSeek-V4.1-Flash-1017 on 2× DGX Spark (GB10) — EXL3 2.75 bpw, 1M context
 
+> **PLI Labs fork.** This branch contains HeNryous’s upstream recipe. Our [offload branch](https://github.com/ProprietaryLegal/deepseek-v41-1017-dgx-spark/tree/pli/dgx-spark-offload) adds remote Engram and a one-card RTX 3090 drafter to image v5 for DGX sPLIce. The [archive](https://github.com/ProprietaryLegal/DGX-sPLIce-DeepSeek-V4.1-Flash-2xDGX-Spark-2xRTX3090-drafter-x86-offload) and [card](https://huggingface.co/ProprietaryLegal/DeepSeek-V4.1-Flash-2xDGX-Spark-x86-offload) describe the later two-card deployment.
+
+> **Retired.** PLI Labs retired DGX sPLIce on November 5, 2026. For DeepSeek-V4.1-Flash-1214 on two DGX Sparks, see [DGX Megaspeed Honeypot](https://github.com/ProprietaryLegal/DGX-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-2xDGX-Spark-TP2) ([weights](https://huggingface.co/ProprietaryLegal/DGX-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-2xDGX-Spark-TP2)).
+
 A ready-to-run setup for **[DeepSeek-V4.1-Flash-1017](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017)** on
 **two DGX Spark / GB10** nodes with tensor parallelism 2: our EXL3 quantization
 ([HeNryous/DeepSeek-V4.1-Flash-1017-EXL3-2.75bpw-DGX-Spark](https://huggingface.co/HeNryous/DeepSeek-V4.1-Flash-1017-EXL3-2.75bpw-DGX-Spark),
@@ -235,8 +239,8 @@ nodes were rebooted: after ~20 restarts that day the head node had only ~1.9 GiB
 
 **Against TensorFold's Zig build** (kit_bench set b, the same client in every column). Ours: image v16 (= step 3 above),
 2200 MHz, no other clients on the engine. [TensorFold](https://github.com/bertholomus/TensorFold) at `629c524a` with
-[Mia-AiLab's 1017 EXL3 EAQ 2.9 bpw quant](https://huggingface.co/Mia-AiLab/DeepSeek-V4.1-Flash-1017-EXL3-EAQ-v1-2.9-bpw),
-built with the [MiaAI-Lab recipe](https://github.com/MiaAI-Lab/DeepSeek-v4.1-Flash-1017-2x-DGX-Sparks) and run on the
+Mia-AiLab's 1017 EXL3 EAQ 2.9 bpw quant (page gone),
+built with the [MiaAI-Lab recipe](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/tree/v1017) and run on the
 same two nodes the night before (2190 MHz, 512K context). Last column: bertholomus's published TP2 numbers for the Zig
 build v0.6.0 (Mia's quant of the non-1017 model; we do not know the clock).
 
